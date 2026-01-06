@@ -38,11 +38,11 @@ class ContentSelector {
         // Sort by score
         scoredPosts.sort((a, b) => b.finalScore - a.finalScore);
 
-        return scoredPosts[0];
+        return scoredPosts;
     }
 
     generateLinkedInContent(post) {
-        return `🤖 AI News Update: ${post.title}
+        return `AI News Update: ${post.title}
 
 This caught my attention today! The AI space is moving at lightning speed, and this development could have significant implications for the industry.
 
