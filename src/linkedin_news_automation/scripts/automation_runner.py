@@ -27,12 +27,17 @@ class LinkedInNewsAutomation:
         
         self.logger.info("LinkedIn News Automation initialized successfully")
     
-    def run_automation(self) -> None:
-        """Run the complete automation process"""
+    def run_automation(self, use_real_posting: bool = False) -> None:
+        """
+        Run the complete automation process
+        
+        Args:
+            use_real_posting: If True, use real Selenium-based posting
+        """
         start_time = datetime.now()
         run_id = f"run_{start_time.strftime('%Y%m%d_%H%M%S')}"
         
-        self.logger.info("Starting LinkedIn news automation...")
+        self.logger.info(f"Starting LinkedIn news automation... (Real posting: {use_real_posting})")
         
         # Initialize run data
         run_data = {

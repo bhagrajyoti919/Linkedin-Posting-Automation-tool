@@ -6,7 +6,7 @@ Tests core components without requiring real API credentials
 
 import sys
 import os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'src'))
 
 from linkedin_news_automation.models.post import RedditPost, LinkedInPost
 from linkedin_news_automation.utils.helpers import generate_linkedin_content
@@ -113,9 +113,14 @@ def test_json_files():
     """Test JSON file structure"""
     print("\n🧪 Testing JSON Files...")
     
+    # Define paths relative to the project root
+    project_root = os.path.dirname(os.path.dirname(__file__))
+    posted_history_path = os.path.join(project_root, 'data', 'posted_history.json')
+    automation_history_path = os.path.join(project_root, 'data', 'automation_history.json')
+
     # Test posted_history.json
     try:
-        with open('data/posted_history.json', 'r') as f:
+        with open(posted_history_path, 'r') as f:
             posted_history = json.load(f)
         
         print("✅ posted_history.json is valid JSON")
@@ -127,7 +132,7 @@ def test_json_files():
     
     # Test automation_history.json
     try:
-        with open('data/automation_history.json', 'r') as f:
+        with open(automation_history_path, 'r') as f:
             automation_history = json.load(f)
         
         print("✅ automation_history.json is valid JSON")

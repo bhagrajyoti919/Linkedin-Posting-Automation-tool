@@ -41,7 +41,7 @@ class LinkedInClient:
         """
         linkedin_post = LinkedInPost(content=content)
         
-        if use_real_posting and self.api:
+        if use_real_posting:
             try:
                 # Use real Selenium-based posting
                 from .linkedin_client_real import LinkedInClientReal

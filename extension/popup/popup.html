@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LinkedIn AI Poster</title>
+  <style>
+    body {
+      width: 320px;
+      padding: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    h1 {
+      font-size: 18px;
+      margin-top: 0;
+      color: #0a66c2;
+    }
+    .card {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f9f9f9;
+    }
+    .status {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    button {
+      width: 100%;
+      background-color: #0a66c2;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #004182;
+    }
+    button:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+    #preview-area {
+      display: none;
+      margin-top: 15px;
+    }
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 13px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🤖 AI News Poster</h1>
+  
+  <div id="status" class="status">Ready to fetch news from r/artificial</div>
+  
+  <div id="controls">
+    <button id="fetch-btn">Fetch Top AI News</button>
+  </div>
+
+  <div id="preview-area">
+    <div class="card">
+      <strong>Selected Source:</strong>
+      <div id="source-title" style="font-size: 12px; margin-top: 4px;"></div>
+    </div>
+    
+    <textarea id="post-content"></textarea>
+    
+    <button id="post-btn" style="margin-top: 10px;">Post to LinkedIn</button>
+  </div>
+
+  <script src="../scripts/content_selector.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

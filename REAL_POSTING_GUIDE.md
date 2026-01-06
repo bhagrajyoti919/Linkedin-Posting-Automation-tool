@@ -2,29 +2,26 @@
 
 ## 🎯 **Why Posts Aren't Appearing on LinkedIn**
 
-The automation is currently using **simulation mode** for safety. Here's how to enable **real posting** to your LinkedIn profile.
+The automation uses **simulation mode** by default for safety. Here's how to enable **real posting** to your LinkedIn profile.
 
 ## 🚀 **Solution: Enable Real LinkedIn Posting**
 
 ### **Step 1: Install Dependencies**
 ```bash
-pip install selenium webdriver-manager
+pip install -r requirements.txt
 ```
 
-### **Step 2: Install Chrome Browser**
-- Make sure Google Chrome is installed on your system
-- The automation will use Chrome to post to LinkedIn
-
-### **Step 3: Test Real Posting**
+### **Step 2: Run the Automation**
 ```bash
-python test_real_posting.py
+python run_real_automation.py
 ```
 
 This will:
-- Open Chrome browser
-- Log into your LinkedIn account
-- Post real content to your profile
-- Show you the browser automation in action
+1. Ask for confirmation
+2. Open Chrome browser
+3. Log into your LinkedIn account (using credentials from `.env`)
+4. Post real content to your profile
+5. Show you the browser automation in action
 
 ## 🔧 **How Real Posting Works**
 
@@ -48,62 +45,13 @@ This will:
 ## 📋 **Prerequisites**
 
 ### **LinkedIn Account Setup:**
-1. **Disable 2FA** temporarily (or use app passwords)
-2. **Use App Password** if 2FA is enabled
-3. **Check Credentials** in your `.env` file
+1. **Disable 2FA** temporarily (or use app passwords if available)
+2. **Check Credentials** in your `.env` file
 
 ### **System Requirements:**
 1. **Chrome Browser** installed
 2. **Stable Internet** connection
 3. **LinkedIn Credentials** properly configured
-
-## 🎮 **Testing Real Posting**
-
-### **Option 1: Test Script**
-```bash
-python test_real_posting.py
-```
-
-### **Option 2: Modify Automation**
-Edit `src/linkedin_news_automation/scripts/automation_runner.py`:
-```python
-# Change this line:
-linkedin_post = self.linkedin_client.post_content(linkedin_content)
-
-# To this:
-linkedin_post = self.linkedin_client.post_content(linkedin_content, use_real_posting=True)
-```
-
-### **Option 3: Environment Variable**
-Add to your `.env` file:
-```env
-USE_REAL_POSTING=true
-```
-
-## 🔍 **What You'll See**
-
-When real posting is enabled:
-1. **Chrome browser opens** automatically
-2. **Logs into LinkedIn** using your credentials
-3. **Navigates to posting area**
-4. **Enters the generated content**
-5. **Clicks post button**
-6. **Confirms successful posting**
-7. **Browser closes** automatically
-
-## ⚠️ **Important Notes**
-
-### **LinkedIn Security:**
-- LinkedIn may detect automation
-- Use sparingly to avoid account restrictions
-- Consider using during off-peak hours
-- Monitor your account for any warnings
-
-### **Best Practices:**
-- **Test first** with the test script
-- **Start with 1 post per day**
-- **Monitor your LinkedIn account**
-- **Keep 2FA enabled** for security
 
 ## 🚨 **Troubleshooting**
 
@@ -127,23 +75,6 @@ When real posting is enabled:
    - LinkedIn may block automation
    - Use manual posting as fallback
    - Reduce posting frequency
-
-## 🎉 **Ready to Test Real Posting?**
-
-Run this command to test real LinkedIn posting:
-
-```bash
-python test_real_posting.py
-```
-
-The script will:
-- Ask for confirmation
-- Open Chrome browser
-- Log into LinkedIn
-- Post a test message
-- Show you the result
-
-**Your posts will now appear on your actual LinkedIn profile!** 🚀
 
 ---
 

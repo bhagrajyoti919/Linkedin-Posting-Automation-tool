@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Final Optimized LinkedIn Posting Script
-Handles all edge cases and provides the best user experience
+Optimized LinkedIn posting using current browser
+Connects to existing Chrome browser without debug mode issues
 """
 
 import sys
 import os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'src'))
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -15,6 +15,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from selenium.common.exceptions import TimeoutException, NoSuchElementException, WebDriverException
+from webdriver_manager.chrome import ChromeDriverManager
 import time
 import subprocess
 import psutil
@@ -72,10 +73,10 @@ def start_chrome_with_debug():
         print(f"Failed to start Chrome: {e}")
         return None
 
-def test_final_optimized():
-    """Final optimized LinkedIn posting test"""
-    print("Final Optimized LinkedIn Posting")
-    print("=" * 50)
+def test_optimized_browser():
+    """Test LinkedIn posting using optimized browser connection"""
+    print("Optimized LinkedIn Posting with Current Browser")
+    print("=" * 60)
     
     # Check for existing Chrome debug sessions
     debug_ports = find_chrome_debug_port()
@@ -105,21 +106,9 @@ def test_final_optimized():
         chrome_options = Options()
         chrome_options.add_experimental_option("debuggerAddress", f"127.0.0.1:{debug_port}")
         
-        # Try to use existing ChromeDriver first
-        try:
-            driver = webdriver.Chrome(options=chrome_options)
-        except Exception as e:
-            print(f"ChromeDriver error: {e}")
-            print("Trying with webdriver-manager...")
-            
-            try:
-                from webdriver_manager.chrome import ChromeDriverManager
-                service = Service(ChromeDriverManager().install())
-                driver = webdriver.Chrome(service=service, options=chrome_options)
-            except Exception as e2:
-                print(f"webdriver-manager error: {e2}")
-                print("Please install ChromeDriver manually or use the batch file")
-                return
+        # Use webdriver-manager for automatic ChromeDriver management
+        service = Service(ChromeDriverManager().install())
+        driver = webdriver.Chrome(service=service, options=chrome_options)
         
         print("Connected to existing browser!")
         print(f"Current URL: {driver.current_url}")
@@ -132,13 +121,13 @@ def test_final_optimized():
         
         # Generate test content
         timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
-        test_content = f"""LinkedIn Automation Test - Final Optimized
+        test_content = f"""LinkedIn Automation Test - Optimized Browser
 
 Posted at: {timestamp}
 
-This post was created using the final optimized LinkedIn automation system.
+This post was created using the optimized LinkedIn automation system with your existing browser session.
 
-Features:
+Optimizations:
 - Automatic ChromeDriver management
 - Better error handling
 - Multiple selector fallbacks
@@ -222,4 +211,4 @@ Features:
         print(f"Error: {e}")
 
 if __name__ == "__main__":
-    test_final_optimized()
+    test_optimized_browser()

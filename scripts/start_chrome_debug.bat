@@ -20,7 +20,7 @@ echo ✅ Chrome started with debug mode!
 echo.
 echo 📋 Next steps:
 echo 1. Log into LinkedIn in the browser that just opened
-echo 2. Run: python test_current_browser.py
+echo 2. Run: python tests/test_browser_debug.py
 echo 3. Follow the on-screen instructions
 echo.
 echo 💡 Press any key to exit this window...
